@@ -18,8 +18,8 @@ async (page) => {
   await page.waitForFunction(()=>document.querySelectorAll('#students h2').length===24);
   const count=async n=>assert((await page.locator('#num-results').innerText()).includes(`There are ${n} student(s)`),'total matching count');
   const names=async expected=>assert(JSON.stringify(await page.locator('#students h2').allTextContents())===JSON.stringify(expected.map(s=>`${s.name.first} ${s.name.last}`)),'exact visible students');
-  const prev=page.locator('.pagination li').filter({hasText:/^Previous$/});
-  const next=page.locator('.pagination li').filter({hasText:/^Next$/});
+  const prev=page.locator('.pagination li').filter({hasText:/Previous/});
+  const next=page.locator('.pagination li').filter({hasText:/Next/});
   await count(53);await names(data.slice(0,24));
   assert((await prev.getAttribute('class')).includes('disabled'),'first page previous disabled');
   assert((await page.locator('.pagination .active').innerText()).trim().startsWith('1'),'page one active');
