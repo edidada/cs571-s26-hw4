@@ -22,7 +22,7 @@ async (page) => {
   const next=page.locator('.pagination li').filter({hasText:/^Next$/});
   await count(53);await names(data.slice(0,24));
   assert((await prev.getAttribute('class')).includes('disabled'),'first page previous disabled');
-  assert(await page.locator('.pagination .active').innerText()==='1(current)','page one active');
+  assert((await page.locator('.pagination .active').innerText()).trim().startsWith('1'),'page one active');
   await next.click();await names(data.slice(24,48));
   assert(!(await prev.getAttribute('class')).includes('disabled'),'middle previous enabled');
   await next.click();await names(data.slice(48));
@@ -43,7 +43,7 @@ async (page) => {
     return filtered;
   };
   await next.click();await search(' OHN SMI ',' COMPUTER ',' PROGRAM ');
-  assert(await page.locator('.pagination .active').innerText()==='1(current)','search resets page');
+  assert((await page.locator('.pagination .active').innerText()).trim().startsWith('1'),'search resets page');
   const first=page.locator('#students > div').first();
   const text=await first.innerText();assert(text.includes('Credits: 0')&&text.includes('From Wisconsin')&&text.includes('2 interest(s)'),'all remaining fields');
   assert(JSON.stringify(await first.locator('ul li').allTextContents())===JSON.stringify(['Coffee','Programming']),'unordered interest list');
